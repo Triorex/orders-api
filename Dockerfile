@@ -4,13 +4,13 @@
 # workers, load native addons or eval strings.
 # Bases are pinned by digest; Dependabot (docker) updates them.
 
-FROM cgr.dev/chainguard/node:latest-dev@sha256:35a6eb96f6e34b540d0313255868648910d96a94486841744d01b4397dd92f86 AS builder
+FROM cgr.dev/chainguard/node:latest-dev@sha256:65428e284b17f48a339a47c966284b8be0cb905bda9e4fd10e39df62047510e9 AS builder
 WORKDIR /app
 COPY --chown=65532:65532 package.json package-lock.json .npmrc ./
 # npm ci installs exactly the lockfile (integrity hashes checked); .npmrc disables install scripts.
 RUN npm ci --omit=dev --no-audit --ignore-scripts && npm cache clean --force
 
-FROM cgr.dev/chainguard/node:latest@sha256:d33f3c8d96a230358551e4fe707ea41aad4869cee6d139315e888daa455cda05
+FROM cgr.dev/chainguard/node:latest@sha256:9dc5ff4dd05c4b3ad436b0a921b13d957207bfd2aa23df1d6d601061e2ff738c
 LABEL org.opencontainers.image.title="orders-api" \
       org.opencontainers.image.vendor="Triorex" \
       org.opencontainers.image.licenses="MIT"
